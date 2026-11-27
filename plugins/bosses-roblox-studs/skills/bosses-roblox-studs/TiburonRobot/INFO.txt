@@ -1,0 +1,14 @@
+MODELO: TiburonRobot
+
+Piezas: 478 | Huesos: 26 | Tamano aprox (studs): ancho 16, alto 31, largo 49
+Colores (clave = hex): M1=bcc3cb, M2=dde2e7, M3=8e969f, M4=626a73, D1=34383f, D2=1c1e22, TE=ece6d8, MO=2a0f12, EY=ff2a2a, GL=ff3b1f | Neon: EY, GL
+Clips (frames a 30 fps): Idle 90f, Walk 40f, Swipe 54f, Roar 80f
+Huesos (padre primero): root, hips<-root, spine<-hips, chest<-spine, neck<-chest, head<-neck, jaw<-head, upperarm.L<-chest, forearm.L<-upperarm.L, hand.L<-forearm.L, claws.L<-hand.L, upperarm.R<-chest, forearm.R<-upperarm.R, hand.R<-forearm.R, claws.R<-hand.R, dorsal<-spine, tail1<-hips, tail2<-tail1, tail3<-tail2, tailfin<-tail3, thigh.L<-hips, shin.L<-thigh.L, foot.L<-shin.L, thigh.R<-hips, shin.R<-thigh.R, foot.R<-shin.R
+
+FRAMES CLAVE PARA VFX:
+Swipe (Zarpazo): carga f0-16, GOLPE f22 con la garra derecha (hueso claws.R), sigue hasta f27.
+Roar (Rugido): se agacha f0-16, ruge f24-58 (head/jaw), tiembla.
+Walk loop 40f: pisadas aprox f10 (foot.R) y f30 (foot.L). Idle loop 90f.
+Luces rojas (Neon GL): nucleo del pecho (hueso chest), lineas de antebrazo, aleta dorsal. Ojos EY en hueso head.
+
+Para rehacer: correr blender_scripts/*_export.py dentro de Blender (MCP); regenera build + animaciones + datos.

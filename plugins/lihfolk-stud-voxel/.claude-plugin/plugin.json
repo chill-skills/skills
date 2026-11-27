@@ -1,0 +1,8 @@
+{
+  "name": "lihfolk-stud-voxel",
+  "version": "1.0.0",
+  "description": "LihFolk Stud Voxel Pack. Build stud/LEGO-style voxel models for Roblox in headless Blender - cute critters and pets (box rig with bones + clips exported to Luau) and bosses, mobs, machines, objects and vehicles (brick pipeline). Ships 25 examples that rebuild exactly (7 chibi critters; 12 animal bos",
+  "author": {
+    "name": "LihFolk"
+  }
+}

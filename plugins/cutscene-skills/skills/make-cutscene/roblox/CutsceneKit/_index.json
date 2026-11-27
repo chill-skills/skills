@@ -1,0 +1,1 @@
+{"version": "0.4.0", "modules": ["Schedule", "Fov", "Markers", "Zones", "VfxPresets", "Data", "Shake", "Snapshot", "Letterbox", "Subtitles", "Vfx", "Screen", "Director", "Aura", "Preload", "Onlooker", "Server", "Client"], "generated": ["VfxPresets"]}

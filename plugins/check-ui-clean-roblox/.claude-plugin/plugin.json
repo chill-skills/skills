@@ -1,0 +1,8 @@
+{
+  "name": "check-ui-clean-roblox",
+  "version": "1.0.0",
+  "description": "Ultra-complete Design System and implementation skill for creating production-grade, cartoon/simulator UI in Roblox Studio (Check-UI standard). Enforces strict GothamBlack typography, solid slate canvas (#3b5866), 3D beveled square close buttons, 2-tier header drop shadow dividers, seamless vertical",
+  "author": {
+    "name": "LihFolk"
+  }
+}

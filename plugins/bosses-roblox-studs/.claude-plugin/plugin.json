@@ -1,0 +1,8 @@
+{
+  "name": "bosses-roblox-studs",
+  "version": "1.0.0",
+  "description": "Four ready stud/LEGO-style Roblox bosses (Yeti, Tiburon/shark, Tiburon Robot, Kraken) built in Blender by code and exported as Luau data (bones, boxes, colors) plus baked animation clips, with a builder, an animator and a layered VFX example. Use when the user wants to put one of these bosses in a R",
+  "author": {
+    "name": "LihFolk"
+  }
+}

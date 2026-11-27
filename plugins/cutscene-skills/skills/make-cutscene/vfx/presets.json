@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "about": "CutsceneKit VFX presets (spec 7). Original effects from Roblox built-ins and engine textures only. Times in seconds from the layer's start, sizes in studs, origin = the ground point under the caster (or the followed part). Curves: a number, [from, to] over the layer's life, or [[t, v, ease], ...]. Particle size/transp: a number or [[x 0..1 of the particle's life, v], ...]. Method by fwjelaa (FWJ STUDIOS).",
+  "textures": {
+    "glow": "rbxasset://textures/particles/forcefield_glow_main.dds",
+    "spark": "rbxasset://textures/particles/fire_sparks_main.dds",
+    "sparkle": "rbxasset://textures/particles/sparkles_main.dds",
+    "smoke": "rbxasset://textures/particles/smoke_main.dds",
+    "flame": "rbxasset://textures/particles/fire_main.dds",
+    "core": "rbxasset://textures/particles/explosion01_core_main.dds",
+    "shock": "rbxasset://textures/particles/explosion01_shockwave_main.dds",
+    "dust": "rbxasset://textures/particles/explosion01_smoke_main.dds",
+    "square": "rbxasset://textures/particles/SquareParticle.png"
+  },
+  "elements": {
+    "teal": {"main": "28d7c3", "hot": "e1fffa", "dark": "051418", "glow": "3cffdc", "spark": "b9fff0", "debris": "080c0e", "accent": "fff1a8"},
+    "violet": {"main": "7830ff", "hot": "f2eaff", "dark": "280c64", "glow": "7d46ff", "spark": "cdb4ff", "debris": "100622", "accent": "ff9bf0"},
+    "fire": {"main": "ff6919", "hot": "fff2cd", "dark": "260803", "glow": "ff9628", "spark": "ffcd6e", "debris": "1c0905", "accent": "ffe27a"},
+    "ice": {"main": "55b9ff", "hot": "ebfaff", "dark": "08182e", "glow": "87d7ff", "spark": "dcf5ff", "debris": "aadcf5", "accent": "f2fbff"},
+    "lightning": {"main": "ffe137", "hot": "ffffee", "dark": "1c163a", "glow": "ffee6e", "spark": "ffffc8", "debris": "121026", "accent": "ffffff"},
+    "void": {"main": "3c1262", "hot": "ff5fe8", "dark": "04000a", "glow": "cd3cff", "spark": "ff8cf0", "debris": "030007", "accent": "ffb0ff"},
+    "plasma": {"main": "46d7ff", "hot": "f6fcff", "dark": "0e0828", "glow": "965fff", "spark": "afeeff", "debris": "0a081a", "accent": "ff8cf0"},
+    "holy": {"main": "ffd473", "hot": "fffff0", "dark": "463012", "glow": "ffe496", "spark": "fff6cd", "debris": "fff0cd", "accent": "ffffff"},
+    "azure": {"main": "3c8cff", "hot": "eef6ff", "dark": "060c26", "glow": "64b4ff", "spark": "cfe6ff", "debris": "0c1020", "accent": "ffc84a"},
+    "crimson": {"main": "b3101f", "hot": "ffe4de", "dark": "1c0306", "glow": "ff2433", "spark": "ff7a80", "debris": "0e0203", "accent": "ffd070"}
+  },
+  "presets": {
+    "Charge": {
+      "about": "anticipation: motes and dark specks pulled in, two ground rings implode, wind lines climb, the light swells; the world desaturates toward the power colour",
+      "life": 1.8, "extent": [7, 7],
+      "screen": [{"effect": "grade", "t": 0, "sat": -0.3, "tint": "main", "mix": 0.18, "attack": 1.0, "hold": 0.25, "release": 0.12}],
+      "layers": [
+        {"kind": "emit", "t": 0, "over": 1.1, "count": 70, "texture": "glow", "dir": "converge", "radius": 7, "up": 0.3, "at": [0, 3.2, 0], "role": ["main", "hot"], "size": [[0, 0.22], [0.6, 0.42], [1, 0]], "transp": [[0, 1], [0.2, 0.15], [1, 0.3]], "life": [0.45, 0.65], "speed": [10, 14], "orient": "vpar"},
+        {"kind": "emit", "t": 0.1, "over": 1.0, "count": 24, "texture": "square", "dir": "converge", "radius": 6, "at": [0, 3, 0], "role": "dark", "le": 0, "size": 0.16, "life": [0.5, 0.7], "speed": [8, 11], "decor": true},
+        {"kind": "emit", "t": 0, "over": 0.9, "count": 14, "texture": "dust", "dir": "ringin", "radius": 7, "at": [0, 0.4, 0], "role": "#8c847a", "le": 0, "size": [[0, 1.4], [1, 0.6]], "transp": [[0, 0.7], [0.3, 0.45], [1, 1]], "life": [0.5, 0.7], "speed": [8, 12], "decor": true},
+        {"kind": "ring", "t": 0.1, "life": 0.9, "r": [7, 0.8], "width": [0.5, 0.18], "ease": "in", "role": "main", "alpha": [[0, 0], [0.15, 0.75], [0.9, 0.9]], "at": [0, 0.06, 0]},
+        {"kind": "ring", "t": 0.55, "life": 0.65, "r": [5, 0.6], "width": [0.25, 0.1], "ease": "in", "role": "hot", "alpha": [[0, 0], [0.1, 0.9], [0.65, 1]], "at": [0, 0.07, 0]},
+        {"kind": "trail", "t": 0.3, "life": 1.1, "count": 3, "radius": [3.2, 1.4], "height": [0.2, 6.5], "turns": 1.25, "width": [0.35, 0.08], "trailLife": 0.22, "role": "hot", "alpha": 0.6},
+        {"kind": "light", "t": 0.2, "life": 1.4, "role": "glow", "brightness": [[0, 0], [1.1, 2.2, "in"], [1.3, 0]], "range": 14, "at": [0, 4, 0]}
+      ]
+    },
+    "Burst": {
+      "about": "the release: a 2-frame white core, a white then a coloured shockwave ring, an energy shell, radial streaks, dark ink, dust and thrown rocks; bloom and saturation spike",
+      "life": 2.0, "extent": [18, 9], "key": true,
+      "screen": [
+        {"effect": "bloom", "t": 0, "intensity": 1.6, "size": 40, "threshold": 0.75, "attack": 0.02, "hold": 0.05, "release": 0.35},
+        {"effect": "grade", "t": 0, "sat": 0.45, "contrast": 0.25, "bright": 0.05, "attack": 0.02, "hold": 0.08, "release": 0.5}
+      ],
+      "layers": [
+        {"kind": "shape", "t": 0, "life": 0.1, "shape": "ball", "role": "hot", "r": [[0, 0.8], [0.04, 1.6, "out"], [0.1, 1.9]], "alpha": [[0, 1], [0.05, 0.9], [0.1, 0]], "at": [0, 3.2, 0]},
+        {"kind": "ring", "t": 0.02, "life": 0.4, "r": [1.5, 18], "width": [1.6, 0.15], "ease": "out3", "role": "hot", "alpha": [[0, 1], [0.24, 0.7], [0.4, 0]], "at": [0, 0.1, 0]},
+        {"kind": "ring", "t": 0.06, "life": 0.6, "r": [1.2, 13], "width": [2.4, 0.4], "ease": "out3", "role": "main", "alpha": [[0, 0.9], [0.6, 0]], "at": [0, 0.08, 0]},
+        {"kind": "shape", "t": 0.02, "life": 0.45, "shape": "ball", "material": "ForceField", "role": "main", "r": [[0, 1.5], [0.45, 9, "out"]], "alpha": [[0, 0.8], [0.45, 0]], "at": [0, 1.5, 0]},
+        {"kind": "emit", "t": 0.01, "count": 50, "texture": "spark", "dir": "sphere", "up": 0.35, "at": [0, 3.2, 0], "role": ["hot", "main"], "size": [[0, 0.5], [1, 0.1]], "life": [0.25, 0.45], "speed": [45, 70], "drag": 6, "orient": "vpar"},
+        {"kind": "emit", "t": 0, "count": 8, "texture": "glow", "at": [0, 3.2, 0], "role": "glow", "size": [[0, 2], [0.2, 7], [1, 9]], "transp": [[0, 0.2], [1, 1]], "life": [0.3, 0.4], "zoff": -1},
+        {"kind": "emit", "t": 0.03, "count": 18, "texture": "square", "dir": "sphere", "at": [0, 3.2, 0], "role": "dark", "le": 0, "size": [[0, 0.35], [1, 0]], "life": [0.4, 0.6], "speed": [25, 40], "drag": 5, "decor": true},
+        {"kind": "emit", "t": 0.04, "count": 16, "texture": "dust", "dir": "disc", "radius": 2, "up": 0.05, "at": [0, 0.6, 0], "role": "#9a9086", "le": 0, "size": [[0, 2], [1, 5]], "transp": [[0, 0.35], [1, 1]], "life": [0.7, 1.1], "speed": [18, 26], "drag": 4},
+        {"kind": "rocks", "t": 0.02, "life": 1.6, "mode": "eject", "count": 10, "size": [0.4, 1.0], "radius": [1.5, 3], "speed": [14, 24], "up": [10, 18], "gravity": 60, "spin": 360, "sink": 0.4, "material": "ground"},
+        {"kind": "light", "t": 0, "life": 0.6, "role": "hot", "brightness": [[0, 6], [0.08, 4], [0.6, 0, "in"]], "range": 26, "at": [0, 5, 0]}
+      ]
+    },
+    "Pillar": {
+      "about": "a light pillar: a white core inside a coloured column inside an energy shell, shooting up in 0.15 s, breathing, then thinning out; wind lines climb it, motes stream up, a flare caps it",
+      "life": 1.9, "extent": [6, 42], "key": true,
+      "screen": [{"effect": "bloom", "t": 0, "intensity": 1.0, "size": 32, "threshold": 0.8, "attack": 0.05, "hold": 0.6, "release": 0.6}],
+      "layers": [
+        {"kind": "shape", "t": 0, "life": 1.5, "shape": "column", "role": "hot", "r": [[0, 0.2], [0.08, 1.1, "out"], [0.9, 0.9], [1.5, 0.05, "in"]], "h": [[0, 0.5], [0.14, 40, "out3"]], "alpha": [[0, 1], [1.0, 0.95], [1.5, 0]]},
+        {"kind": "shape", "t": 0.02, "life": 1.45, "shape": "column", "role": "main", "r": [[0, 0.4], [0.1, 2.6, "out"], [0.8, 2.2], [1.45, 0.4, "in"]], "h": [[0, 0.6], [0.16, 42, "out3"]], "alpha": [[0, 0.55], [0.9, 0.45], [1.45, 0]]},
+        {"kind": "shape", "t": 0.03, "life": 1.3, "shape": "column", "material": "ForceField", "role": "glow", "r": [[0, 0.6], [0.12, 3.6, "out"], [1.3, 3.0]], "h": [[0, 0.8], [0.18, 44, "out3"]], "alpha": [[0, 0.4], [0.9, 0.3], [1.3, 0]], "decor": true},
+        {"kind": "trail", "t": 0.05, "life": 0.9, "count": 4, "radius": [2.8, 3.6], "height": [0, 22], "turns": 1.6, "width": [0.5, 0.15], "trailLife": 0.3, "role": "hot", "alpha": 0.7},
+        {"kind": "emit", "t": 0.05, "over": 0.9, "count": 40, "texture": "glow", "dir": "up", "radius": 2.6, "spread": 8, "at": [0, 0.5, 0], "role": ["main", "hot"], "size": [[0, 0.5], [1, 0]], "life": [0.5, 0.9], "speed": [30, 50], "orient": "vpar"},
+        {"kind": "ring", "t": 0, "life": 0.5, "r": [1, 9], "width": [1, 0.2], "ease": "out3", "role": "hot", "alpha": [[0, 1], [0.5, 0]], "at": [0, 0.08, 0]},
+        {"kind": "emit", "t": 0.12, "count": 6, "texture": "core", "at": [0, 24, 0], "role": "hot", "size": [[0, 4], [1, 8]], "transp": [[0, 0.3], [1, 1]], "life": [0.25, 0.35], "decor": true},
+        {"kind": "light", "t": 0, "life": 1.4, "role": "glow", "brightness": [[0, 5], [1.0, 3], [1.4, 0]], "range": 30, "at": [0, 8, 0]}
+      ]
+    },
+    "Crater": {
+      "about": "the ground gives: a dark scorch, a rim of rocks in the floor's own material tipped outward, thrown chunks, a dust ring, glowing cracks, smoke that lingers; everything sinks away",
+      "life": 3.2, "extent": [8, 3],
+      "layers": [
+        {"kind": "shape", "t": 0, "life": 3.0, "shape": "disc", "material": "SmoothPlastic", "role": "dark", "r": [[0, 1], [0.12, 6, "out"]], "thick": 0.05, "alpha": [[0, 0.8], [2.4, 0.75], [3.0, 0]], "at": [0, 0.03, 0]},
+        {"kind": "rocks", "t": 0, "life": 3.1, "mode": "rim", "count": 14, "size": [1.0, 2.2], "radius": [5.0, 6.5], "rise": 0.12, "tilt": 35, "sink": 0.5, "material": "ground"},
+        {"kind": "rocks", "t": 0.02, "life": 1.6, "mode": "eject", "count": 12, "size": [0.4, 0.9], "radius": [1, 3], "speed": [12, 22], "up": [14, 24], "gravity": 70, "spin": 300, "sink": 0.3, "material": "ground"},
+        {"kind": "emit", "t": 0.03, "count": 20, "texture": "dust", "dir": "disc", "radius": 3, "at": [0, 0.8, 0], "role": "#8f877c", "le": 0, "size": [[0, 2.5], [1, 6]], "transp": [[0, 0.3], [1, 1]], "life": [0.9, 1.4], "speed": [16, 24], "drag": 3},
+        {"kind": "emit", "t": 0.4, "over": 1.0, "count": 10, "texture": "smoke", "dir": "up", "radius": 4, "spread": 10, "at": [0, 0.5, 0], "role": "#5a544e", "le": 0, "size": [[0, 3], [1, 6]], "transp": [[0, 0.6], [1, 1]], "life": [1.2, 1.7], "speed": [2, 4], "decor": true},
+        {"kind": "cracks", "t": 0.02, "life": 3.0, "count": 7, "length": [5, 8], "segments": 5, "width": 0.18, "grow": 0.18, "hold": 2.2, "fade": 0.6, "role": "glow", "at": [0, 0.04, 0]}
+      ]
+    },
+    "Shockwave": {
+      "about": "a white ring that races out at chest height and slams past the lens, a coloured ring behind it, a low dome, a hard dust ring",
+      "life": 1.2, "extent": [36, 6], "key": true,
+      "screen": [{"effect": "bloom", "t": 0, "intensity": 1.4, "size": 36, "threshold": 0.7, "attack": 0.02, "hold": 0.04, "release": 0.3}],
+      "layers": [
+        {"kind": "ring", "t": 0, "life": 0.5, "r": [2, 36], "width": [2.5, 0.3], "ease": "out3", "role": "hot", "alpha": [[0, 1], [0.35, 0.8], [0.5, 0]], "at": [0, 1.2, 0]},
+        {"kind": "ring", "t": 0.04, "life": 0.7, "r": [2, 28], "width": [4, 0.6], "ease": "out3", "role": "main", "alpha": [[0, 0.85], [0.7, 0]], "at": [0, 0.3, 0]},
+        {"kind": "shape", "t": 0, "life": 0.5, "shape": "ball", "material": "ForceField", "role": "main", "r": [[0, 2], [0.5, 22, "out"]], "alpha": [[0, 0.6], [0.5, 0]]},
+        {"kind": "emit", "t": 0.02, "count": 24, "texture": "dust", "dir": "disc", "radius": 4, "at": [0, 0.8, 0], "role": "#a49a8e", "le": 0, "size": [[0, 3], [1, 7]], "transp": [[0, 0.3], [1, 1]], "life": [0.6, 1.0], "speed": [30, 45], "drag": 2.5},
+        {"kind": "light", "t": 0, "life": 0.4, "role": "hot", "brightness": [[0, 8], [0.4, 0, "in"]], "range": 40, "at": [0, 4, 0]}
+      ]
+    },
+    "Cracks": {
+      "about": "glowing cracks run out across the floor over a second, grit hops out of them, then they cool",
+      "life": 2.1, "extent": [12, 1],
+      "layers": [
+        {"kind": "cracks", "t": 0, "life": 2.0, "count": 8, "length": [6, 12], "segments": 6, "width": 0.14, "grow": 1.0, "hold": 0.6, "fade": 0.4, "role": "glow", "jitter": 0.7, "at": [0, 0.04, 0]},
+        {"kind": "emit", "t": 0.2, "over": 0.8, "count": 14, "texture": "square", "dir": "up", "radius": 5, "spread": 25, "at": [0, 0.2, 0], "role": "debris", "le": 0, "size": 0.15, "life": [0.4, 0.7], "speed": [3, 6], "acc": [0, -20, 0], "decor": true}
+      ]
+    },
+    "Lift": {
+      "about": "the ground splits in a ring and chunks of it float up, turn slowly and hang, then drop",
+      "life": 3.6, "extent": [10, 7],
+      "layers": [
+        {"kind": "rocks", "t": 0, "life": 3.5, "mode": "lift", "count": 16, "size": [0.6, 1.8], "radius": [3, 9], "lift": [2, 6], "rise": 0.8, "hang": 2.2, "spin": 40, "sink": 0.5, "material": "ground"},
+        {"kind": "ring", "t": 0, "life": 3.4, "r": [6, 6.2], "width": [0.35, 0.35], "ease": "out", "role": "glow", "alpha": [[0, 0], [0.15, 0.85], [3.0, 0.8], [3.4, 0]], "at": [0, 0.05, 0]},
+        {"kind": "emit", "t": 0, "count": 18, "texture": "dust", "dir": "disc", "radius": 6, "at": [0, 0.5, 0], "role": "#8f877c", "le": 0, "size": [[0, 2], [1, 4]], "transp": [[0, 0.45], [1, 1]], "life": [0.8, 1.2], "speed": [6, 10], "drag": 2}
+      ]
+    },
+    "Wind": {
+      "about": "wind lines spiral up around the body and fast streaks follow them",
+      "life": 1.4, "extent": [4, 9],
+      "layers": [
+        {"kind": "trail", "t": 0, "life": 1.1, "count": 5, "radius": [4, 1.5], "height": [0, 9], "turns": 1.5, "width": [0.4, 0.1], "trailLife": 0.25, "role": "hot", "alpha": 0.55},
+        {"kind": "emit", "t": 0, "over": 0.8, "count": 16, "texture": "spark", "dir": "up", "radius": 2, "spread": 15, "role": "main", "size": 0.3, "life": [0.25, 0.35], "speed": [20, 30], "orient": "vpar"}
+      ]
+    },
+    "Lightning": {
+      "about": "short jagged arcs crack around the body and flicker for half a second",
+      "life": 0.8, "extent": [5, 6],
+      "layers": [
+        {"kind": "bolt", "t": 0, "life": 0.6, "count": 4, "radius": [2.5, 4.5], "segments": 7, "width": 0.12, "flicker": 0.05, "jitter": 0.6, "role": "hot", "glow": "main", "at": [0, 3.2, 0]},
+        {"kind": "emit", "t": 0, "over": 0.5, "count": 10, "texture": "spark", "dir": "sphere", "radius": 3, "at": [0, 3.2, 0], "role": "hot", "size": 0.2, "life": [0.12, 0.2], "speed": [8, 14], "orient": "vpar"}
+      ]
+    },
+    "Dust": {
+      "about": "a dust ring rolls out along the ground with a few specks",
+      "life": 1.6, "extent": [8, 2],
+      "layers": [
+        {"kind": "emit", "t": 0, "count": 22, "texture": "dust", "dir": "disc", "radius": 1.5, "at": [0, 0.5, 0], "role": "#958c80", "le": 0, "size": [[0, 1.5], [1, 4.5]], "transp": [[0, 0.35], [1, 1]], "life": [0.8, 1.3], "speed": [12, 20], "drag": 3},
+        {"kind": "emit", "t": 0, "count": 10, "texture": "square", "dir": "disc", "radius": 1, "up": 0.4, "at": [0, 0.3, 0], "role": "debris", "le": 0, "size": 0.18, "life": [0.4, 0.6], "speed": [8, 14], "acc": [0, -30, 0], "decor": true}
+      ]
+    },
+    "Embers": {
+      "about": "embers that hang in the air (they freeze nicely under a Slowmo marker)",
+      "life": 3.2, "extent": [5, 6],
+      "layers": [
+        {"kind": "emit", "t": 0, "over": 0.4, "count": 40, "texture": "sparkle", "dir": "sphere", "radius": 5, "at": [0, 3, 0], "role": ["accent", "main"], "size": [[0, 0.18], [0.5, 0.24], [1, 0]], "life": [2.3, 2.8], "speed": [0.5, 1.5], "acc": [0, 0.6, 0], "drag": 0.5, "spin": [-90, 90]}
+      ]
+    },
+    "Spark": {
+      "about": "a tiny spark between the knuckles: a pin of light, two hairline arcs, a few sparks",
+      "life": 0.5, "extent": [1, 1],
+      "layers": [
+        {"kind": "shape", "t": 0, "life": 0.09, "shape": "ball", "role": "hot", "r": [[0, 0.12], [0.03, 0.25], [0.09, 0.05]], "alpha": [[0, 1], [0.09, 0]]},
+        {"kind": "bolt", "t": 0, "life": 0.3, "count": 2, "radius": [0.3, 0.6], "segments": 3, "width": 0.03, "flicker": 0.04, "jitter": 0.4, "role": "hot", "glow": "main"},
+        {"kind": "emit", "t": 0, "count": 6, "texture": "spark", "dir": "sphere", "role": "hot", "size": 0.08, "life": [0.15, 0.25], "speed": [4, 8], "orient": "vpar"},
+        {"kind": "light", "t": 0, "life": 0.3, "role": "main", "brightness": [[0, 1], [0.3, 0]], "range": 3}
+      ]
+    },
+    "Wisps": {
+      "about": "thin aura wisps rise from the shoulders (follow UpperTorso or Torso), with a few dark specks",
+      "life": 2.4, "extent": [1.5, 3],
+      "layers": [
+        {"kind": "emit", "t": 0, "over": 1.5, "count": 36, "texture": "flame", "dir": "up", "radius": 0.9, "spread": 15, "at": [0, 0.5, 0], "role": ["main", "hot"], "le": 0.9, "size": [[0, 0.3], [0.5, 0.45], [1, 0]], "transp": [[0, 0.6], [0.3, 0.3], [1, 1]], "life": [0.6, 0.9], "speed": [3, 5], "acc": [0, 3, 0]},
+        {"kind": "emit", "t": 0.1, "over": 1.4, "count": 8, "texture": "square", "dir": "up", "radius": 0.8, "spread": 25, "at": [0, 0.3, 0], "role": "dark", "le": 0, "size": 0.1, "life": [0.6, 0.9], "speed": [2, 3], "decor": true}
+      ]
+    },
+    "EyeFlare": {
+      "about": "the eyes ignite: two glints and a star flare in front of the face (follow Head)",
+      "life": 0.9, "extent": [1, 1], "key": true,
+      "layers": [
+        {"kind": "emit", "t": 0, "count": 1, "texture": "sparkle", "at": [0.18, 0.12, -0.6], "role": "accent", "size": [[0, 0.2], [0.2, 1.4], [1, 0]], "life": [0.35, 0.35], "zoff": 1},
+        {"kind": "emit", "t": 0, "count": 1, "texture": "sparkle", "at": [-0.18, 0.12, -0.6], "role": "accent", "size": [[0, 0.2], [0.2, 1.4], [1, 0]], "life": [0.35, 0.35], "zoff": 1},
+        {"kind": "emit", "t": 0.02, "count": 1, "texture": "core", "at": [0, 0.12, -0.65], "role": "hot", "size": [[0, 0.5], [0.15, 2.4], [1, 0]], "transp": [[0, 0.2], [1, 1]], "life": [0.25, 0.25], "zoff": 1},
+        {"kind": "light", "t": 0, "life": 0.5, "role": "accent", "brightness": [[0, 2], [0.5, 0]], "range": 6, "at": [0, 0.1, -0.8]}
+      ]
+    },
+    "PowerDown": {
+      "about": "the awakened state ends: a ring sinks inward, the last motes fall, a breath of smoke, the light dies",
+      "life": 1.6, "extent": [4, 5],
+      "layers": [
+        {"kind": "ring", "t": 0, "life": 0.5, "r": [4, 0.5], "width": [0.3, 0.1], "ease": "in", "role": "main", "alpha": [[0, 0.8], [0.5, 0.3]], "at": [0, 0.06, 0]},
+        {"kind": "emit", "t": 0, "over": 0.3, "count": 24, "texture": "glow", "dir": "sphere", "radius": 2.5, "at": [0, 3, 0], "role": ["main", "dark"], "size": [[0, 0.3], [1, 0]], "life": [0.5, 0.8], "speed": [1, 3], "acc": [0, -8, 0]},
+        {"kind": "emit", "t": 0.1, "count": 6, "texture": "smoke", "dir": "up", "radius": 0.8, "spread": 20, "at": [0, 0.5, 0], "role": "#6d6a70", "le": 0, "size": [[0, 1.2], [1, 3]], "transp": [[0, 0.5], [1, 1]], "life": [0.8, 1.1], "speed": [1.5, 3]},
+        {"kind": "light", "t": 0, "life": 0.5, "role": "main", "brightness": [[0, 1.5], [0.5, 0]], "range": 10, "at": [0, 3, 0]}
+      ]
+    }
+  },
+  "auras": {
+    "Flame": {
+      "about": "the awakened state: flame wisps from seven points of the body, dark specks, an outline in the power colour, glowing eyes with a streak, one soft light",
+      "points": ["Head", "UpperTorso", "LowerTorso", "LeftHand", "RightHand", "LeftFoot", "RightFoot"],
+      "wisps": {"rate": 5, "texture": "flame", "role": ["main", "hot"], "le": 0.85, "size": [[0, 0.35], [0.4, 0.55], [1, 0]], "transp": [[0, 0.5], [0.25, 0.2], [1, 1]], "life": [0.55, 0.85], "speed": [2.5, 4.5], "acc": [0, 5, 0], "drag": 1.2, "spread": 20},
+      "specks": {"rate": 4, "point": "UpperTorso", "texture": "square", "role": "dark", "le": 0, "size": 0.14, "life": [0.6, 0.9], "speed": [2, 3], "acc": [0, 4, 0], "spread": 40},
+      "outline": {"role": "main", "transparency": 0.3, "fill": 0.85},
+      "eyes": {"role": "accent", "size": 0.32, "rate": 18, "life": 0.12, "trail": 0.22},
+      "light": {"role": "main", "brightness": 0.9, "range": 10},
+      "rampIn": 0.3, "rampOut": 0.35, "powerDown": "PowerDown"
+    }
+  }
+}

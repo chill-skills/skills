@@ -1,0 +1,17 @@
+{
+  "about": "Manga screen-effect textures for CutsceneKit.Screen (original work by fwjelaa, FWJ STUDIOS; made by make_manga.py, uploaded 2026-11-09 with the Studio MCP upload_image). The bundle copies these into CutsceneKit.VfxPresets.Manga; a cue's image names one of them.",
+  "textures": {
+    "lines": {"file": "focus_lines.png", "id": "rbxassetid://90817146592960", "grid": 2, "cells": [0, 1, 2, 3],
+              "about": "focus lines, white on transparent: 4 quadrant cells, focus at each cell's top-left corner"},
+    "burst": {"file": "impact_burst.png", "id": "rbxassetid://125469349189967", "grid": 2, "cells": [0, 1],
+              "about": "white spiky impact burst with black ink edge, round (two jitter frames)"},
+    "burst2": {"file": "impact_burst.png", "id": "rbxassetid://125469349189967", "grid": 2, "cells": [2, 3],
+               "about": "the same, long along x (two jitter frames)"},
+    "whiteburst": {"file": "whiteburst.png", "id": "rbxassetid://100361172715503", "grid": 1, "cells": [0],
+                   "about": "backdrop: white paper with radial ink streaks and debris (panel 8)"},
+    "inksmoke": {"file": "inksmoke.png", "id": "rbxassetid://83659569157016", "grid": 1, "cells": [0],
+                 "about": "backdrop: red-black ink smoke (panel 6)"},
+    "plum": {"file": "plum.png", "id": "rbxassetid://72971697088067", "grid": 1, "cells": [0],
+             "about": "backdrop: dark plum with tiny pink specks and glints (panels 1, 3, 4)"}
+  }
+}

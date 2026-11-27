@@ -1,0 +1,23 @@
+{
+ "name": "Fixture_Walkin",
+ "clips": [
+  "Fixture_Walkin_Stage",
+  "Fixture_Walkin_npc1_R15",
+  "Fixture_Walkin_npc1_R6",
+  "Fixture_Walkin_player_R15",
+  "Fixture_Walkin_player_R6"
+ ],
+ "data": "Fixture_Walkin.luau",
+ "zone": {
+  "position": [
+   0,
+   4,
+   -40
+  ],
+  "size": [
+   16,
+   8,
+   16
+  ]
+ }
+}

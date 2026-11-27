@@ -1,0 +1,135 @@
+{
+ "version": 1,
+ "id": "GateGuard",
+ "kind": "story",
+ "source": {
+  "type": "words",
+  "text": "a guard stops the player at the gate, two lines, a push-in then a cut on his warning"
+ },
+ "look": "anime",
+ "trigger": {
+  "type": "zone",
+  "size": [
+   12,
+   8,
+   6
+  ]
+ },
+ "dialogue": "anime",
+ "cast": {
+  "player": {
+   "place": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "npc1": {
+   "name": "Guard",
+   "rig": "R15",
+   "place": [
+    0,
+    5.86,
+    -16.3,
+    0,
+    180,
+    0
+   ],
+   "model": "Gate/Guard",
+   "hide": "Gate/Guard"
+  }
+ },
+ "lines": {
+  "1": {
+   "speaker": "Guard",
+   "text": "Halt. Nobody enters after dark."
+  },
+  "2": {
+   "speaker": "Guard",
+   "text": "Turn back now, or I make you."
+  }
+ },
+ "shots": [
+  {
+   "type": "ESTABLISH",
+   "length": 1.6,
+   "subject": "npc1",
+   "camera": "wide: the place, the player arriving, the speaker ahead",
+   "action": "a guard stops the player at the gate, two lines, a push-in then a cut on his warning",
+   "markers": [],
+   "cut": false,
+   "ref": null,
+   "start": 0.0
+  },
+  {
+   "type": "HERO",
+   "length": 3.3,
+   "subject": "npc1",
+   "camera": "eye-level push-in framed between the torii pillars: a medium shot for the palm, a strong eased push to a medium close-up of the helmet and mask, then a fast push into the cut",
+   "action": "Guard: \"Halt. Nobody enters after dark.\"",
+   "markers": [
+    [
+     0.15,
+     "Line",
+     "1"
+    ]
+   ],
+   "cut": true,
+   "ref": null,
+   "start": 1.6
+  },
+  {
+   "type": "CLIMAX",
+   "length": 2.4,
+   "subject": "npc1",
+   "camera": "hard cut on the action, a fast push across the cut into a big camera kick (roll and jolt) plus the shake, settling on a low-angle close-up of the helmet and mask with the whole crest in frame; a short hold before he speaks",
+   "action": "Guard: \"Turn back now, or I make you.\"",
+   "markers": [
+    [
+     0.35,
+     "Line",
+     "2"
+    ],
+    [
+     0.0,
+     "Shake",
+     "0.35"
+    ]
+   ],
+   "cut": true,
+   "ref": null,
+   "start": 4.9
+  },
+  {
+   "type": "AFTERMATH",
+   "length": 1.2,
+   "subject": "player",
+   "camera": "wide again from behind the player, his head and shoulders in the lower third; slow pull back",
+   "action": "the player reacts toward the guard: a small head and torso turn with a weight shift",
+   "markers": [],
+   "cut": true,
+   "ref": null,
+   "start": 7.3
+  },
+  {
+   "type": "RETURN",
+   "length": 0.55,
+   "subject": "player",
+   "camera": "ease toward behind the player (the runtime blends from here once Plan 3 adds the blend)",
+   "action": "back to play",
+   "markers": [],
+   "cut": false,
+   "ref": null,
+   "start": 8.5
+  }
+ ],
+ "config": {
+  "Skip": 2,
+  "Replay": "saved",
+  "Letterbox": 0.11
+ },
+ "approved": true
+}

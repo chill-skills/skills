@@ -1,0 +1,14 @@
+MODELO: Tiburon
+
+Piezas: 336 | Huesos: 15 | Tamano aprox (studs): ancho 36, alto 38, largo 59
+Colores (clave = hex): B1=3eb4e6, B2=72d2f3, B3=2b93d2, B4=1d5fae, W1=f2f7fa, W2=d3e0ea, MO=5e0f1c, MR=a8253a, TE=ffffff, EY=ffffff, HN=26324d, H2=41557d, GL=ff5233 | Neon: GL
+Clips (frames a 30 fps): Idle 90f, Swim 40f, Bite 60f, Inflate 100f +escala
+Huesos (padre primero): root, body<-root, belly<-body, dorsal<-belly, fin.L<-belly, fin.R<-belly, head<-body, jaw<-head, eye.L<-head, eye.R<-head, tail1<-body, tail2<-tail1, tailfin<-tail2, pelvic.L<-tail1, pelvic.R<-tail1
+
+FRAMES CLAVE PARA VFX:
+Bite (Mordida): se echa atras f0-13, se lanza y CIERRA la boca f20, sacude la cabeza f27-34.
+Inflate (Inflar, usa ESCALA): toma aire f0-12, se hincha f12-62 (belly, head, eye.L/R), tiembla, ESTALLA f76 (boca abierta).
+Swim loop 40f, Idle loop 90f. Flota: no toca el piso.
+Puntos utiles: hueso jaw/head (boca), eye.L/eye.R, tailfin (estela), fin.L/fin.R.
+
+Para rehacer: correr blender_scripts/*_export.py dentro de Blender (MCP); regenera build + animaciones + datos.

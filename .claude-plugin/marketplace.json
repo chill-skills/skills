@@ -1,0 +1,36 @@
+{
+  "name": "chill-skills",
+  "owner": {
+    "name": "Chill Skills"
+  },
+  "metadata": {
+    "description": "Skills de Chill Skills (https://chill-skills.github.io): Roblox, vóxel, UI y cutscenes."
+  },
+  "plugins": [
+    {
+      "name": "lihfolk-stud-voxel",
+      "source": "./plugins/lihfolk-stud-voxel",
+      "description": "LihFolk Stud Voxel Pack. Build stud/LEGO-style voxel models for Roblox in headless Blender - cute critters and pets (box rig with bones + clips exported to Luau"
+    },
+    {
+      "name": "bosses-roblox-studs",
+      "source": "./plugins/bosses-roblox-studs",
+      "description": "Four ready stud/LEGO-style Roblox bosses (Yeti, Tiburon/shark, Tiburon Robot, Kraken) built in Blender by code and exported as Luau data (bones, boxes, colors) "
+    },
+    {
+      "name": "model-create",
+      "source": "./plugins/model-create",
+      "description": "Create boxy voxel 3D models for Roblox with a joint rig, animations and VFX, then export a browser viewer, Roblox Luau modules and (optionally) Blender .blend/."
+    },
+    {
+      "name": "check-ui-clean-roblox",
+      "source": "./plugins/check-ui-clean-roblox",
+      "description": "Ultra-complete Design System and implementation skill for creating production-grade, cartoon/simulator UI in Roblox Studio (Check-UI standard). Enforces strict "
+    },
+    {
+      "name": "cutscene-skills",
+      "source": "./plugins/cutscene-skills",
+      "description": "Roblox cutscenes, R6/R15 animations, maps and cinematic direction. Method by fwjelaa (FWJ STUDIOS)."
+    }
+  ]
+}

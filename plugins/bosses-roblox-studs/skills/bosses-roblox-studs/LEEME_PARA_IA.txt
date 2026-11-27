@@ -1,0 +1,61 @@
+LEEME PARA LA IA QUE SIGA CON ESTOS MODELOS (animaciones, VFX, integración en Roblox)
+=====================================================================================
+
+QUÉ HAY ACÁ
+-----------
+4 bosses estilo Roblox "stud" (bloques con studs, tipo LEGO), hechos en Blender por código y exportados como DATOS
+(no meshes, no assets subidos). Cada carpeta tiene:
+  <Nombre>Data.luau   -> ModuleScript: Bones (jerarquía) + Boxes (cada pieza) + Colors.  (Yeti también trae Attach.)
+  <Nombre>Clips.luau  -> ModuleScript: animaciones horneadas (keys cada 2 frames, 30 fps).
+  <nombre>.json       -> los mismos datos para el visor web (three.js). Misma info que los .luau.
+  blender_scripts/    -> los .py que generan el modelo, las animaciones y el export (se corren dentro de Blender por MCP).
+  INFO.txt            -> datos propios de ese modelo (tamaño, huesos, frames clave para VFX).
+Carpeta _comun/: ModelBuild.luau (arma el modelo en Roblox) y ModelAnimator.luau (reproduce los clips, con soporte de escala).
+
+CÓMO SE USA EN ROBLOX (lo mínimo)
+---------------------------------
+1. Poner en ReplicatedStorage: <Nombre>Data, <Nombre>Clips, ModelBuild, ModelAnimator (todos ModuleScript).
+2. Construir (servidor o en Edit una vez):
+     local model = require(ModelBuild)(require(Data), CFrame.lookAt(pos, objetivo), "Kraken"); model.Parent = workspace
+3. Animar (CLIENTE, cada frame):
+     local anim = ModelAnimator.new(model, require(Data), require(Clips))
+     anim:Play("Idle", true)                      -- (nombre, loop, fade=0.2 s)
+     RunService.RenderStepped:Connect(function(dt) anim:Step(dt) end)
+   anim:Frame() devuelve el frame actual (30 fps) -> usarlo para disparar VFX en el frame exacto.
+4. El Root está anclado; todas las piezas son Massless, sin colisión, soldadas a "bone parts" invisibles unidas con Motor6D.
+   Para que no se lo atraviese, agregar un Hitbox invisible soldado al Root (el Yeti original lo hacía).
+
+CONVENCIONES (importante para no romper nada)
+---------------------------------------------
+- Ejes: Blender (x, y, z) -> Roblox (-x, z, y). El frente del modelo es -Z en Roblox (igual que LookVector).
+- Escala: Yeti 3 studs/m, Tiburón 7.5, Tiburón Robot 6, Kraken 7. Ya viene aplicada en los datos (todo está en studs).
+- Huesos: cada "bone part" está alineada al mundo (sin rotación) en reposo. Motor6D.C0 = offset al padre, C1 = identidad.
+  Animar = escribir Motor6D.Transform. El primer hueso ("root") además lleva la traslación del clip.
+- Clips: Keys = { {frame, {qx,qy,qz,qw por hueso..., rootX,rootY,rootZ}, {sx,sy,sz por hueso}?}, ... }.
+  El 3er array (escala) es OPCIONAL. Lo usan: Tiburón "Inflate" y TODOS los clips del Kraken. El YetiAnimator viejo lo
+  ignora (no rompe, pero no infla). ModelAnimator sí lo aplica (cambia C0, offsets de Weld y Part.Size).
+  La escala se hereda por la cadena de huesos (como en Blender): escalar "belly" también mueve aletas/dorsal hijas.
+- Interpolación LINEAL entre keys (el easing ya está horneado). Fade entre clips 0.2 s.
+- Colores: hex en Data.Colors, referenciados por clave de 2 letras. Claves Neon (brillo): EY, IC, GL, GO, GP.
+- Límite de Roblox: Script.Source <= 200.000 caracteres. KrakenClips es el más pesado: si no entra, partirlo por clip.
+
+ESTILO (reglas del usuario, respetarlas en VFX y cambios)
+----------------------------------------------------------
+- Todo en bloques con studs reales. Nada de esferas lisas ni meshes. Studs en las 6 caras.
+- Nada flotando, nada superpuesto de forma visible (z-fighting), piezas que se tocan.
+- Luz desde arriba: tapas claras, costados medios, abajo oscuro. Colores con uso fijo, sin alternar al azar.
+- NEON SOLO EN PIEZAS CHICAS y con color saturado. El juego usa Bloom: un Neon blanco o grande quema la pantalla
+  (pasó con el Yeti). Cuerpos de VFX en ForceField, piso de impacto en Ice, PointLight brightness <= 3.
+- Efectos de pantalla: rápidos, leves y fijos. Nada que crezca solo sin que lo pidan.
+- VFX en capas como el Yeti (ver Yeti/YetiFX.luau): job(delay, dur, setup) con un solo RenderStepped, efectos que siguen
+  a los huesos (B_<hueso>.CFrame + offset), sacudida de cámara por Humanoid.CameraOffset, texturas internas
+  rbxasset://textures/particles/sparkles_main.dds y smoke_main.dds.
+- El usuario prueba en Play él mismo: dejar todo instalado y darle una lista corta de qué probar. Respuestas en español.
+
+DÓNDE PONER VFX (frames a 30 fps; huesos = nombres de Motor6D / partes "B_<hueso>")
+--------------------------------------------------------------------------------
+Ver el INFO.txt de cada carpeta. Resumen:
+- Yeti:   Roar boca abierta f25 (Attach.Mouth, hueso head) | Smash impacto f31 (Attach.Impact) | Walk pisadas L f0, R f20.
+- Tiburón: Bite cierre f20 (hueso jaw/head) | Inflate se hincha f12-62, a punto de explotar f62-72, ESTALLA f76 | Swim loop 40f.
+- Tiburón Robot: Swipe golpe f22 (hueso claws.R) | Roar f24-58 (head/jaw) | Walk pisadas ~f10 y ~f30 (foot.L / foot.R).
+- Kraken: Slam impacto f30 (puntas arm0_6 y arm7_6) | Roar f20-64 (crown = cristales, eye.L/R) | Swim pulso cada 60f.

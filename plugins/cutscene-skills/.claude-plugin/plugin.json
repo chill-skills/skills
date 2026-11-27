@@ -1,0 +1,7 @@
+{
+  "name": "cutscene-skills",
+  "version": "1.0.0",
+  "description": "Roblox cutscenes, R6/R15 animations, maps and cinematic direction with Blender and Roblox Studio. Method by fwjelaa (FWJ STUDIOS).",
+  "author": { "name": "fwjelaa (FWJ STUDIOS)" },
+  "keywords": ["roblox", "cutscene", "animation", "blender", "r6", "r15", "map"]
+}

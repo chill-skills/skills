@@ -1,0 +1,15 @@
+MODELO: Kraken
+
+Piezas: 787 | Huesos: 63 | Tamano aprox (studs): ancho 57, alto 37, largo 58
+Colores (clave = hex): T1=1f8f96, T2=3cc2bb, T3=2a8099, N1=1f4f74, N2=0f2744, N3=0a1628, SC=8fe0d4, CO=d9692a, TE=eadfb0, MO=140a16, GO=ff8a1e, GP=b04cff, EY=ffd21a | Neon: EY, GO, GP
+Clips (frames a 30 fps): Idle 120f +escala, Swim 60f +escala, Slam 70f +escala, Roar 90f +escala
+Huesos (padre primero): root, body<-root, mantle<-body, crown<-mantle, eye.L<-mantle, eye.R<-mantle, beak<-body, arm0_0<-body, arm0_1<-arm0_0, arm0_2<-arm0_1, arm0_3<-arm0_2, arm0_4<-arm0_3, arm0_5<-arm0_4, arm0_6<-arm0_5, arm1_0<-body, arm1_1<-arm1_0, arm1_2<-arm1_1, arm1_3<-arm1_2, arm1_4<-arm1_3, arm1_5<-arm1_4, arm1_6<-arm1_5, arm2_0<-body, arm2_1<-arm2_0, arm2_2<-arm2_1, arm2_3<-arm2_2, arm2_4<-arm2_3, arm2_5<-arm2_4, arm2_6<-arm2_5, arm3_0<-body, arm3_1<-arm3_0, arm3_2<-arm3_1, arm3_3<-arm3_2, arm3_4<-arm3_3, arm3_5<-arm3_4, arm3_6<-arm3_5, arm4_0<-body, arm4_1<-arm4_0, arm4_2<-arm4_1, arm4_3<-arm4_2, arm4_4<-arm4_3, arm4_5<-arm4_4, arm4_6<-arm4_5, arm5_0<-body, arm5_1<-arm5_0, arm5_2<-arm5_1, arm5_3<-arm5_2, arm5_4<-arm5_3, arm5_5<-arm5_4, arm5_6<-arm5_5, arm6_0<-body, arm6_1<-arm6_0, arm6_2<-arm6_1, arm6_3<-arm6_2, arm6_4<-arm6_3, arm6_5<-arm6_4, arm6_6<-arm6_5, arm7_0<-body, arm7_1<-arm7_0, arm7_2<-arm7_1, arm7_3<-arm7_2, arm7_4<-arm7_3, arm7_5<-arm7_4, arm7_6<-arm7_5
+
+FRAMES CLAVE PARA VFX:
+Slam (Golpe, usa escala): suben los tentaculos de adelante f0-22, IMPACTO f30 (puntas arm0_6 y arm7_6), cristales crecen.
+Roar (Rugido, usa escala): se echa atras f0-20, ruge f20-64 (crown = cristales que crecen y tiemblan, eye.L/eye.R, beak).
+Swim (Nadar) pulso de 60f, Idle (Flotar) loop 120f con cristales pulsando.
+Huesos: body, mantle, crown, beak, eye.L/R, arm<i>_<k> (i = 0..7 tentaculo, k = 0..6 desde la base a la punta).
+Todos sus clips usan escala: necesita ModelAnimator (no el YetiAnimator viejo).
+
+Para rehacer: correr blender_scripts/*_export.py dentro de Blender (MCP); regenera build + animaciones + datos.

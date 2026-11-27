@@ -1,0 +1,8 @@
+{
+  "name": "model-create",
+  "version": "1.0.0",
+  "description": "Create boxy voxel 3D models for Roblox with a joint rig, animations and VFX, then export a browser viewer, Roblox Luau modules and (optionally) Blender .blend/.glb. Use when the user types /model-create followed by a thing (e.g. /model-create bird) or asks for a boxy/voxel/stud Roblox model.",
+  "author": {
+    "name": "LihFolk"
+  }
+}
